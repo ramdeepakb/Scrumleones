@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Scrumleones.Application/Scrumleones.Application.csproj" />
+    <Project Path="src/Scrumleones.Data/Scrumleones.Data.csproj" />
+    <Project Path="src/Scrumleones.Web/Scrumleones.Web.csproj" />
+  </Folder>
+</Solution>

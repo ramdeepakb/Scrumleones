@@ -1,0 +1,35 @@
+.report-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-card {
+  margin-bottom: 16px;
+}
+
+.summary-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.result-success {
+  border-left: 4px solid #4caf50;
+  margin-bottom: 16px;
+}
+
+.result-error {
+  border-left: 4px solid #f44336;
+  margin-bottom: 16px;
+}
+
+mat-card-title mat-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+table {
+  width: 100%;
+}

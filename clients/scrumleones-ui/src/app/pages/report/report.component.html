@@ -1,0 +1,156 @@
+<div class="report-actions">
+  <button mat-raised-button color="primary" (click)="loadPreview()" [disabled]="loading">
+    @if (loading) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      Load Report Preview
+    }
+  </button>
+
+  <button mat-raised-button color="accent" (click)="submitReport()" [disabled]="submitting || !report">
+    @if (submitting) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      Submit Report
+    }
+  </button>
+</div>
+
+@if (submissionResult) {
+  <mat-card [class]="submissionResult.success ? 'result-success' : 'result-error'">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>{{ submissionResult.success ? 'check_circle' : 'error' }}</mat-icon>
+        Submission Result
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ submissionResult.message }}</p>
+    </mat-card-content>
+  </mat-card>
+}
+
+@if (report) {
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Report Summary</mat-card-title>
+      <mat-card-subtitle>Currency: {{ report.currency }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="summary-chips">
+        @if (report.summary.totalVendors !== null) {
+          <mat-chip>Vendors: {{ report.summary.totalVendors }}</mat-chip>
+        }
+        @if (report.summary.totalPurchaseOrders !== null) {
+          <mat-chip>Purchase Orders: {{ report.summary.totalPurchaseOrders }}</mat-chip>
+        }
+        @if (report.summary.totalInvoices !== null) {
+          <mat-chip>Invoices: {{ report.summary.totalInvoices }}</mat-chip>
+        }
+        @if (report.summary.totalAmount !== null) {
+          <mat-chip>Total: {{ report.summary.totalAmount | number:'1.2-2' }} {{ report.currency }}</mat-chip>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Vendors</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="report.vendors">
+        <ng-container matColumnDef="vendorId">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.vendorId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="vendorName">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let row">{{ row.vendorName }}</td>
+        </ng-container>
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Email</th>
+          <td mat-cell *matCellDef="let row">{{ row.email ?? '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="invoiceCount">
+          <th mat-header-cell *matHeaderCellDef>Invoices</th>
+          <td mat-cell *matCellDef="let row">{{ row.invoiceCount }}</td>
+        </ng-container>
+        <ng-container matColumnDef="totalAmount">
+          <th mat-header-cell *matHeaderCellDef>Total</th>
+          <td mat-cell *matCellDef="let row">{{ row.totalAmount | number:'1.2-2' }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="vendorColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: vendorColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Purchase Orders</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="report.purchaseOrders">
+        <ng-container matColumnDef="purchaseOrderId">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.purchaseOrderId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="vendorId">
+          <th mat-header-cell *matHeaderCellDef>Vendor</th>
+          <td mat-cell *matCellDef="let row">{{ row.vendorId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="orderDate">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let row">{{ row.orderDate | date:'yyyy-MM-dd' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="totalAmount">
+          <th mat-header-cell *matHeaderCellDef>Total</th>
+          <td mat-cell *matCellDef="let row">{{ row.totalAmount | number:'1.2-2' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">{{ row.status }}</td>
+        </ng-container>
+        <ng-container matColumnDef="linesCount">
+          <th mat-header-cell *matHeaderCellDef>Lines</th>
+          <td mat-cell *matCellDef="let row">{{ row.lines?.length ?? 0 }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="poColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: poColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="section-card">
+    <mat-card-header>
+      <mat-card-title>Invoices</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="report.invoices">
+        <ng-container matColumnDef="invoiceId">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.invoiceId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="invoiceNumber">
+          <th mat-header-cell *matHeaderCellDef>Number</th>
+          <td mat-cell *matCellDef="let row">{{ row.invoiceNumber }}</td>
+        </ng-container>
+        <ng-container matColumnDef="vendorId">
+          <th mat-header-cell *matHeaderCellDef>Vendor</th>
+          <td mat-cell *matCellDef="let row">{{ row.vendorId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="totalAmount">
+          <th mat-header-cell *matHeaderCellDef>Total</th>
+          <td mat-cell *matCellDef="let row">{{ row.totalAmount | number:'1.2-2' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">{{ row.status }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="invoiceColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: invoiceColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+}
