@@ -22,11 +22,11 @@ public class InvoiceRepository : IInvoiceRepository
 
     public async Task<List<Vendor>> GetAllVendorsAsync()
     {
-        return await _context.Vendors.ToListAsync();
+        return await _context.Vendors.AsNoTracking().OrderBy(v => v.VendorId).ToListAsync();
     }
 
     public async Task<List<Product>> GetAllProductsAsync()
     {
-        return await _context.Products.ToListAsync();
+        return await _context.Products.AsNoTracking().OrderBy(p=> p.ProductId).ToListAsync();
     }
 }

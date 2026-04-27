@@ -7,5 +7,5 @@ public class ReportTemplate
     public string DateFormat { get; set; } = "MM/dd/yyyy";
     public bool IncludeVendorDetails { get; set; } = false;
     public bool IncludePurchaseOrderLines { get; set; } = false;
-    public List<string> SummaryFields { get; set; } = ["totalInvoices", "totalAmount"];
+    public List<string> SummaryFields { get; set; } = ["totalInvoices", "totalAmount", "totalVendors", "totalPurchaseOrders"];
 }

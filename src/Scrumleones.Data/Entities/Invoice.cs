@@ -8,7 +8,7 @@ public class Invoice
     public string InvoiceNumber { get; set; } = string.Empty;
     public DateTime InvoiceDate { get; set; }
     public DateTime DueDate { get; set; }
-    public int TotalAmount { get; set; }
+    public decimal TotalAmount { get; set; }
     public string Status { get; set; } = string.Empty;
 
     public virtual PurchaseOrder PurchaseOrder { get; set; } = null!;

@@ -14,7 +14,7 @@ public class PurchaseOrderRepository : IPurchaseOrderRepository
 
     public async Task<List<PurchaseOrder>> GetAllWithDetailsAsync()
     {
-        return await _context.PurchaseOrders
+        return await _context.PurchaseOrders.AsNoTracking().OrderBy(po => po.PurchaseOrderId)
             .Include(po => po.Vendor)
             .ToListAsync();
     }

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Scrumleones.Application.Models;
 using Scrumleones.Application.Services;
 
@@ -17,7 +18,9 @@ public static class ReportEndpoints
         .WithName("PreviewReport")
         .Produces<InvoiceReport>();
 
-        group.MapPost("/submit", async (IInvoiceProcessingService processingService, ISubmissionService submissionService) =>
+        group.MapPost("/submit", async (
+            [FromServices] IInvoiceProcessingService processingService,
+            [FromServices] ISubmissionService submissionService) =>
         {
             SubmissionRequest request = await processingService.ProcessAndPrepareSubmissionAsync();
             SubmissionResponse response = await submissionService.SubmitAsync(request);

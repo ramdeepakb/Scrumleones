@@ -6,7 +6,7 @@ public class PurchaseOrder
     public int VendorId { get; set; }
     public DateTime OrderDate { get; set; }
     public string Status { get; set; } = string.Empty;
-    public int TotalAmount { get; set; }
+    public decimal TotalAmount { get; set; }
 
     public virtual Vendor Vendor { get; set; } = null!;
     public virtual ICollection<PurchaseOrderLine> Lines { get; set; } = [];

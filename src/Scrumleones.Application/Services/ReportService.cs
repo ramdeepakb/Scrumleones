@@ -41,15 +41,28 @@ public class ReportService : IReportService
         {
             Currency = template.Currency
         };
+        var invoiceGroups = invoices
+        .GroupBy(i => i.VendorId)
+        .ToDictionary(g => g.Key, g => new
+        {
+            Count = g.Count(),
+            Total = g.Sum(i => (decimal)i.TotalAmount)
+        });
 
-        report.Vendors = vendors.Select(v => new VendorSummary
+    report.Vendors = vendors.Select(v =>
+    {
+        invoiceGroups.TryGetValue(v.VendorId, out var data);
+
+        return new VendorSummary
         {
             VendorId = v.VendorId,
-            VendorName = v.VendorName,
+            VendorName = v.Vendor_name,
             Email = template.IncludeVendorDetails ? v.Email : null,
-            InvoiceCount = invoices.Count(i => i.VendorId == v.VendorId),
-            TotalAmount = invoices.Where(i => i.VendorId == v.VendorId).Sum(i => (decimal)i.TotalAmount)
-        }).ToList();
+            InvoiceCount = data?.Count ?? 0,
+            TotalAmount = data?.Total ?? 0
+        };
+    }).ToList();
+
 
         report.PurchaseOrders = purchaseOrders.Select(po => new PurchaseOrderDetail
         {

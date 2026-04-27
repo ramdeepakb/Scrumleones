@@ -1,4 +1,5 @@
 using Scrumleones.Application;
+using Scrumleones.Application.Services;
 using Scrumleones.Data;
 using Scrumleones.Web.Endpoints;
 
@@ -9,6 +10,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDataLayer(builder.Configuration);
 builder.Services.AddApplicationLayer(builder.Configuration);
+builder.Services.AddScoped<IInvoiceProcessingService, InvoiceProcessingService>();
 
 builder.Services.AddCors(options =>
 {

@@ -10,7 +10,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import {
   ReportApiService,
   InvoiceReport,
-  SubmissionResponse
+  SubmissionResponse,
 } from '../../services/report-api.service';
 
 @Component({
@@ -24,10 +24,10 @@ import {
     MatProgressSpinnerModule,
     MatChipsModule,
     MatIconModule,
-    MatSnackBarModule
+    MatSnackBarModule,
   ],
   templateUrl: './report.component.html',
-  styleUrl: './report.component.scss'
+  styleUrl: './report.component.scss',
 })
 export class ReportComponent {
   report: InvoiceReport | null = null;
@@ -35,13 +35,32 @@ export class ReportComponent {
   loading: boolean = false;
   submitting: boolean = false;
 
-  vendorColumns: string[] = ['vendorId', 'vendorName', 'email', 'invoiceCount', 'totalAmount'];
-  invoiceColumns: string[] = ['invoiceId', 'invoiceNumber', 'vendorId', 'totalAmount', 'status'];
-  poColumns: string[] = ['purchaseOrderId', 'vendorId', 'orderDate', 'totalAmount', 'status', 'linesCount'];
+  vendorColumns: string[] = [
+    'vendorId',
+    'vendorName',
+    'email',
+    'invoiceCount',
+    'totalAmount',
+  ];
+  invoiceColumns: string[] = [
+    'invoiceId',
+    'invoiceNumber',
+    'vendorId',
+    'totalAmount',
+    'status',
+  ];
+  poColumns: string[] = [
+    'purchaseOrderId',
+    'vendorId',
+    'orderDate',
+    'totalAmount',
+    'status',
+    'linesCount',
+  ];
 
   constructor(
     private readonly reportApi: ReportApiService,
-    private readonly snackBar: MatSnackBar
+    private readonly snackBar: MatSnackBar,
   ) {}
 
   loadPreview(): void {
@@ -53,14 +72,34 @@ export class ReportComponent {
       },
       error: (err: Error) => {
         this.loading = false;
-        this.snackBar.open(`Failed to load report: ${err.message}`, 'Close', { duration: 5000 });
-      }
+        this.snackBar.open(`Failed to load report: ${err.message}`, 'Close', {
+          duration: 5000,
+        });
+      },
     });
   }
 
   submitReport(): void {
     this.submitting = true;
     this.submissionResult = null;
-    this.reportApi.submit();
+    this.reportApi.submit().subscribe({
+      next: (res: SubmissionResponse) => {
+        this.submissionResult = res;
+        this.submitting = false;
+        this.snackBar.open(
+          res.success
+            ? 'Submission succeeded'
+            : `Submission failed: ${res.message}`,
+          'Close',
+          { duration: 5000 },
+        );
+      },
+      error: (err: Error) => {
+        this.submitting = false;
+        this.snackBar.open(`Submit failed: ${err.message}`, 'Close', {
+          duration: 5000,
+        });
+      },
+    });
   }
 }
